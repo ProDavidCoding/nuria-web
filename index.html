@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuria: la recepcionista con IA para clínicas de fisioterapia en Madrid</title>
-<meta name="description" content="Nuria coge el teléfono de tu clínica cuando estás con un paciente, da la cita en tu agenda y te avisa por WhatsApp. Voz de España. 99 € al mes, sin permanencia.">
+<meta name="description" content="Nuria coge el teléfono de tu clínica cuando estás con un paciente, da la cita en tu agenda y te avisa por WhatsApp. Voz de España. 149 € al mes, el primer mes gratis y sin permanencia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 6h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 6v-6H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z' fill='%230F4C55'/%3E%3Cpath d='M12 18v4M16 14v12M20 16v8M24 12v16M28 17v6' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -275,6 +275,8 @@ input[type=range]{width:100%;accent-color:var(--rosa);height:32px}
 .precio li{display:flex;gap:10px;align-items:flex-start}
 .precio li svg{flex:none;margin-top:5px}
 .garantia{border-radius:16px;padding:14px 16px;background:#FBE8EF;color:#8E1F48;font-weight:600;font-size:17px;margin-bottom:24px}
+.alta{margin-top:10px;font-size:17px;color:var(--gris)}
+.alta b{color:var(--rosa);font-weight:600}
 .otros{margin-top:16px;font-size:15px;color:var(--gris)}
 details{border-bottom:1px solid var(--linea)}
 details:first-of-type{border-top:1px solid var(--linea)}
@@ -360,7 +362,7 @@ footer a{color:#CDE6E3}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
           Habla con Nuria
         </a>
-        <a class="btn btn-sec" href="#prueba">Pruébala 14 días gratis</a>
+        <a class="btn btn-sec" href="#prueba">Primer mes gratis</a>
       </div>
       <ul class="facts">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mantienes tu número</li>
@@ -411,13 +413,13 @@ footer a{color:#CDE6E3}
             <div class="panel p-ended">
               <p class="fuerte">Así sonaría tu clínica.</p>
               <p>Nuria contesta cuando tú no puedes, y la cita queda apuntada.</p>
-              <a class="btn btn-rosa btn-pantalla" href="#prueba">Pruébala 14 días gratis</a>
+              <a class="btn btn-rosa btn-pantalla" href="#prueba">Pruébala un mes gratis</a>
               <button type="button" class="link-pantalla" id="otra-vez">Volver a llamar</button>
             </div>
             <div class="panel p-limit">
               <p class="fuerte">Ya has hablado con Nuria.</p>
               <p>Las 2 llamadas de prueba están usadas. Te la montamos en tu clínica y la pruebas con tus pacientes.</p>
-              <a class="btn btn-rosa btn-pantalla" href="#prueba">Pruébala 14 días gratis</a>
+              <a class="btn btn-rosa btn-pantalla" href="#prueba">Pruébala un mes gratis</a>
             </div>
             <div class="panel p-error">
               <p class="fuerte">No hemos podido conectar.</p>
@@ -484,7 +486,7 @@ footer a{color:#CDE6E3}
         <p>Dejas de facturar cada mes</p>
         <p class="big num"><span id="loss">968</span> €</p>
         <p>si la mitad de esas llamadas hubiera pedido cita.</p>
-        <p class="vs">Nuria cuesta 99 € al mes.</p>
+        <p class="vs">Nuria cuesta 149 € al mes.</p>
       </div>
     </div>
   </section>
@@ -532,17 +534,18 @@ footer a{color:#CDE6E3}
       <div>
         <div class="precio">
           <h2 style="font-size:28px">Llamadas y WhatsApp</h2>
-          <p class="cifra num">99 €<small> al mes, sin IVA</small></p>
+          <p class="cifra num">149 €<small> al mes, sin IVA</small></p>
+          <p class="alta">Instalación: 199 €. <b>Gratis para las 5 primeras clínicas.</b></p>
           <ul>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>300 minutos de llamadas al mes</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Recordatorios de cita a tus pacientes</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Montaje incluido y soporte por WhatsApp</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>El primer mes, gratis</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin permanencia</li>
           </ul>
-          <p class="garantia">Si el primer mes no consigue 2 citas, no pagas.</p>
-          <a class="btn btn-rosa" href="#prueba" style="width:100%">Pruébala 14 días gratis</a>
+          <p class="garantia">Si después del mes gratis no te consigue 4 citas al mes, no pagas ese mes.</p>
+          <a class="btn btn-rosa" href="#prueba" style="width:100%">Pruébala gratis un mes</a>
         </div>
-        <p class="otros">¿Solo WhatsApp? 49 € al mes. ¿Varios fisios? 179 € al mes.</p>
+        <p class="otros">Soporte por WhatsApp incluido. Precio para una clínica; si sois varios centros, te hacemos precio.</p>
       </div>
       <div>
         <h2 style="margin-bottom:24px">Preguntas frecuentes</h2>
@@ -560,7 +563,7 @@ footer a{color:#CDE6E3}
     <div class="cinta cinta-a" aria-hidden="true"></div>
     <div class="wrap cierre-grid">
       <div>
-        <h2>Pruébala 14 días gratis en tu clínica.</h2>
+        <h2>Pruébala gratis un mes en tu clínica.</h2>
         <p class="intro">Déjanos tu teléfono y te llamamos para montarla. Sin compromiso y sin tarjeta.</p>
       </div>
       <form name="piloto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="web">
