@@ -329,7 +329,8 @@ footer a{color:#CDE6E3}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .hero h1 .ln>span,.js .hero .lead,.js .hero .ctas,.js .hero .facts,.js .scene-note,.js .phone-wrap,.js .sticker,.js .hero .cinta,.js .r,.js .paso.r h3,.js .paso.r p,.js .escena .step,.js .escena .ev-nueva,.js .escena .aviso{opacity:1;translate:none;scale:none;rotate:none}
+  .js .hero h1 .ln>span,.js .hero .lead,.js .hero .ctas,.js .hero .facts,.js .scene-note,.js .phone-wrap,.js .sticker,.js .hero .cinta,.js .r,.js .paso.r h3,.js .paso.r p{opacity:1;translate:none;scale:none;rotate:none}
+  .js .escena .step,.js .escena .ev-nueva,.js .escena .aviso{translate:none;scale:none}
   .js .hero .cinta-a{rotate:-14deg}.js .hero .cinta-b{rotate:9deg}
   .js .paso.r{background-size:100% 2px}.js .paso.r::before{scale:1}
 }
@@ -648,7 +649,6 @@ footer a{color:#CDE6E3}
     timers.forEach(clearTimeout);timers=[];clearInterval(cronoT);
     esc.classList.remove('fin');esc.classList.add('corriendo');
     pasos.forEach(function(m){m.classList.remove('on','escribe')});evN.classList.remove('on');aviso.classList.remove('on');
-    if(reduce){pasos.forEach(function(m){m.classList.add('on')});evN.classList.add('on');aviso.classList.add('on');crono.textContent='0:41';esc.classList.add('fin');esc.classList.remove('corriendo');return}
     var t=300,seconds=0;crono.textContent='0:00';
     cronoT=setInterval(function(){seconds=Math.min(41,seconds+1);crono.textContent=seg(seconds)},150);
     pasos.forEach(function(m){
