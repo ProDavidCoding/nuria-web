@@ -1,8 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nuria: la recepcionista con IA para clínicas de fisioterapia en Madrid</title>
 <meta name="description" content="Nuria coge el teléfono de tu clínica cuando estás con un paciente, da la cita en tu agenda y te avisa por WhatsApp. Voz de España. 149 € al mes con IVA, el primer mes gratis y sin permanencia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 6h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 6v-6H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z' fill='%230F4C55'/%3E%3Cpath d='M12 18v4M16 14v12M20 16v8M24 12v16M28 17v6' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -25,6 +27,10 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+[id]{scroll-margin-top:88px}
+a,button,input,label,summary{touch-action:manipulation}
+.saltar{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--verde);color:#fff;font-weight:600;text-decoration:none}
+.saltar:focus{top:12px}
 body{margin:0;background:#fff;color:var(--tinta);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{text-wrap:balance;letter-spacing:-0.025em;line-height:1.04;font-weight:700}
@@ -145,6 +151,8 @@ main{overflow-x:clip}
 .phone-wrap.en-uso .sticker{opacity:0;scale:.85;pointer-events:none;transition:opacity .2s ease,scale .2s ease}
 .sticker{position:absolute;z-index:6;left:calc(100% - 46px);bottom:150px;width:max-content;max-width:200px;padding:12px 16px;border-radius:5px;transform:rotate(-6deg);background-color:var(--cinta-rosa);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 2px,transparent 2px 9px);color:#fff;font-weight:700;font-size:17px;line-height:1.25;box-shadow:0 8px 18px -8px rgba(13,43,48,.45)}
 .sticker svg{position:absolute;left:-54px;bottom:-30px}
+@media (max-width:360px){.sticker{right:0 !important;max-width:170px}}
+@media (min-width:901px) and (max-width:1200px){.phone-wrap{margin-top:34px}.sticker{left:auto;right:-14px;bottom:auto;top:-40px;max-width:200px;font-size:16px;transform:rotate(4deg)}.sticker svg{display:none}}
 @media (max-width:900px){.phone-wrap{margin-top:34px}.sticker{left:auto;right:-10px;bottom:auto;top:-40px;max-width:190px;font-size:15px;padding:10px 12px;transform:rotate(4deg)}.sticker svg{display:none}}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(47,191,113,.55)}80%,100%{box-shadow:0 0 0 22px rgba(47,191,113,0)}}
 .scene-note{position:relative;z-index:3;text-align:center;font-size:14px;color:var(--gris);max-width:38ch}
@@ -301,7 +309,8 @@ summary:hover{color:var(--verde)}
 .cierre .intro{color:#CDE6E3}
 form{background:#fff;color:var(--tinta);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
 .campo{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:16px}
-.campo input{font:inherit;font-weight:400;font-size:18px;padding:14px 16px;border-radius:12px;border:0;background:var(--sala);color:var(--tinta);box-shadow:0 0 0 1px var(--linea) inset;transition-property:box-shadow;transition-duration:150ms}
+.cierre-grid>*,.calc>*,.hero>*{min-width:0}
+.campo input{width:100%;min-width:0;font:inherit;font-weight:400;font-size:18px;padding:14px 16px;border-radius:12px;border:0;background:var(--sala);color:var(--tinta);box-shadow:0 0 0 1px var(--linea) inset;transition-property:box-shadow;transition-duration:150ms}
 .campo input:focus{outline:0;box-shadow:0 0 0 2px var(--verde) inset}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--gris)}
 .consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--verde)}
@@ -340,6 +349,7 @@ footer a{color:#CDE6E3}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<a class="saltar" href="#prueba">Saltar al formulario</a>
 
 <header>
   <div class="wrap nav">
@@ -442,7 +452,7 @@ footer a{color:#CDE6E3}
       <h2>Martes, 17:42. Laura está con un paciente y suena el teléfono.</h2>
       <p class="intro">Así resuelve Nuria la llamada en menos de un minuto, sin que nadie de tu equipo levante la vista de la camilla.</p>
       <div class="escena" id="escena">
-        <div class="chat" aria-label="Conversación de ejemplo">
+        <div class="chat" role="group" aria-label="Conversación de ejemplo">
           <div class="chat-head"><span class="live"><i aria-hidden="true"></i>Llamada en curso</span><span class="num" id="crono">0:00</span></div>
           <p class="msg n step s1"><span class="who">Nuria</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Fisio Centro, soy Nuria, la asistente virtual. ¿En qué te ayudo?</span></p>
           <p class="msg p step s2"><span class="who">Carlos</span><span class="t">Me he hecho daño en el hombro jugando al pádel. ¿Tenéis hueco esta tarde?</span></p>
@@ -571,11 +581,11 @@ footer a{color:#CDE6E3}
       </div>
       <form name="piloto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="web">
         <input type="hidden" name="form-name" value="piloto">
-        <p class="oculto"><label>No rellenar <input name="web" tabindex="-1" autocomplete="off"></label></p>
-        <label class="campo">Tu nombre<input name="nombre" required autocomplete="name"></label>
-        <label class="campo">Nombre de la clínica<input name="clinica" required autocomplete="organization"></label>
-        <label class="campo">Teléfono<input name="telefono" type="tel" required autocomplete="tel" inputmode="tel"></label>
-        <label class="consent"><input type="checkbox" name="acepto" required oninvalid="this.setCustomValidity('Para enviarlo tienes que aceptar que te llamemos.')" onchange="this.setCustomValidity('')"><span>Acepto que me llaméis para hablar de Nuria. Solo usaremos estos datos para eso. Más información en la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+        <p class="oculto"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></p>
+        <label class="campo">Tu nombre<input type="text" name="nombre" required autocomplete="name" maxlength="80" spellcheck="false"></label>
+        <label class="campo">Nombre de la clínica<input type="text" name="clinica" required autocomplete="organization" maxlength="120"></label>
+        <label class="campo">Teléfono<input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20" pattern="[+0-9 \(\)\-]{9,20}" title="Un teléfono de 9 cifras, por ejemplo 600 123 456"></label>
+        <label class="consent"><input type="checkbox" name="acepto" required id="acepto"><span>Acepto que me llaméis para hablar de Nuria. Solo usaremos estos datos para eso. Más información en la <a href="/privacidad.html">política de privacidad</a>.</span></label>
         <button class="btn btn-rosa" type="submit">Quiero probarla</button>
       </form>
     </div>
@@ -720,10 +730,10 @@ footer a{color:#CDE6E3}
     phone.classList.toggle('buzz',s==='incoming');
     phone.parentNode.classList.toggle('en-uso',s!=='incoming');
     if(s!=='incoming')pararTono();
-    if(txt!=null)estado.innerHTML=txt;
+    if(txt!=null)estado.textContent=txt;
     if(s==='live'){startClock();startBars()}else{clearInterval(clockT);stopBars()}
   }
-  function startClock(){t0=Date.now();clearInterval(clockT);var f=function(){estado.innerHTML='<b>Nuria</b> · '+seg(Math.floor((Date.now()-t0)/1000))};f();clockT=setInterval(f,500)}
+  function startClock(){t0=Date.now();clearInterval(clockT);var f=function(){estado.textContent='Nuria · '+seg(Math.floor((Date.now()-t0)/1000))};f();clockT=setInterval(f,500)}
   function startBars(){
     if(reduce)return;stopBars();
     barT=setInterval(function(){var hablando=Math.random()>.25;bars.forEach(function(b,k){var c=1-Math.abs(k-4)/5;b.style.height=(hablando?6+Math.random()*34*c+6:6)+'px'})},150);
@@ -806,7 +816,9 @@ footer a{color:#CDE6E3}
   if(usadas()>=MAX)setState('limit','Llamadas de prueba usadas');
 
   /* Formulario: estado de envío */
-  var form=document.querySelector('form[name=piloto]');
+  var form=document.querySelector('form[name=piloto]'),acepto=$('acepto');
+  acepto.addEventListener('invalid',function(){acepto.setCustomValidity('Para enviarlo tienes que aceptar que te llamemos.')});
+  acepto.addEventListener('change',function(){acepto.setCustomValidity('')});
   form.addEventListener('submit',function(){var b=form.querySelector('[type=submit]');b.textContent='Enviando…';b.style.opacity='.8'});
 })();
 </script>

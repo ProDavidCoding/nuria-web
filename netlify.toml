@@ -1,2 +1,46 @@
 [build]
   publish = "."
+
+# Cabeceras de seguridad para todas las páginas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Obliga a usar siempre HTTPS durante 2 años
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+    # Nadie puede meter la web dentro de otra página (evita engaños tipo clickjacking)
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    # El navegador no adivina tipos de archivo
+    X-Content-Type-Options = "nosniff"
+    # Al salir a otra web solo se comparte el dominio, no la página exacta
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Solo esta web puede pedir el micrófono (para hablar con Nuria); nada de cámara, ubicación ni pagos
+    Permissions-Policy = "microphone=(self), camera=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# Las páginas se revisan siempre al momento, para ver los cambios sin caché vieja
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Direcciones limpias sin .html
+[[redirects]]
+  from = "/gracias"
+  to = "/gracias.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacidad"
+  to = "/privacidad.html"
+  status = 200
+
+[[redirects]]
+  from = "/aviso-legal"
+  to = "/aviso-legal.html"
+  status = 200
