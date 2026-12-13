@@ -151,7 +151,9 @@ main{overflow-x:clip}
 .scene-note b{color:var(--verde);font-weight:600}
 
 /* Entrada de la portada: un único momento al cargar */
-.hero h1 .ln{display:block;overflow:hidden;padding:.08em 0 .18em;margin:-.08em 0 -.18em}
+.hero h1 .ln{display:block;padding:.08em 0 .18em;margin:-.08em 0 -.18em}
+.js .hero h1 .ln{overflow:hidden}
+.js .hero h1.listo .ln{overflow:visible}
 .hero h1 .ln>span{display:block}
 .js .hero h1 .ln>span{translate:0 105%}
 .js .hero .lead,.js .hero .ctas,.js .hero .facts,.js .scene-note{opacity:0;translate:0 14px}
@@ -600,6 +602,7 @@ footer a{color:#CDE6E3}
 
   /* Entrada de la portada */
   requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('cargado')})});
+  setTimeout(function(){document.querySelector('.hero h1').classList.add('listo')},reduce?0:1300);
 
   /* Cabecera al hacer scroll y cintas con un poco de profundidad */
   var header=document.querySelector('header'),cintas=document.querySelectorAll('.hero .cinta'),tick=false;
