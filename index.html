@@ -251,7 +251,18 @@ input[type=range]{width:100%;accent-color:var(--rosa);height:32px}
 .result::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(127,211,221,.25),rgba(127,211,221,0) 65%);pointer-events:none}
 .result .big{display:inline-block;transition:scale .18s ease;color:#fff;font-size:clamp(64px,8vw,104px);font-weight:700;letter-spacing:-0.04em;line-height:1}
 .result p{color:#CDE6E3}
-.result .vs{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);font-size:19px;color:#fff}
+.result .pierdes{font-size:18px;color:#CDE6E3;margin-bottom:22px}
+.result .pierdes b{color:#FF9DBB;font-weight:700;white-space:nowrap}
+.result.neg .big{font-size:clamp(44px,5vw,64px);letter-spacing:-0.03em}
+.result.neg .cuenta b.tot{color:#FF9DBB}
+.result .etq{font-size:20px;color:#fff;font-weight:600}
+.result #signo{color:#6FE3A1}
+.result .etq2{color:#CDE6E3;margin-top:6px}
+.cuenta{display:grid;grid-template-columns:1fr auto;gap:8px 0;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);font-size:17px;color:#CDE6E3}
+.cuenta b{color:#fff;font-weight:600;text-align:right;padding-left:16px}
+.cuenta .tot{padding-top:8px;border-top:1px solid rgba(255,255,255,.16);color:#fff;font-weight:700}
+.cuenta b.tot{color:#6FE3A1}
+.result .supuesto{margin-top:16px;font-size:14px;color:#9CC3BF}
 
 /* Nuria / equipo */
 .reparto{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--linea)}
@@ -485,7 +496,7 @@ footer a{color:#CDE6E3}
   <section class="sec">
     <div class="wrap calc">
       <div>
-        <h2>¿Cuánto te cuestan las llamadas que no coges?</h2>
+        <h2>¿Cuánto dinero pierdes por no coger el teléfono?</h2>
         <div class="ctrl">
           <label for="calls"><span>Llamadas perdidas a la semana</span><span id="calls-v" class="num">10</span></label>
           <input id="calls" type="range" min="1" max="40" step="1" value="10">
@@ -496,10 +507,16 @@ footer a{color:#CDE6E3}
         </div>
       </div>
       <div class="result" aria-live="polite">
-        <p>Dejas de facturar cada mes</p>
-        <p class="big num"><span id="loss">968</span> €</p>
-        <p>si la mitad de esas llamadas hubiera pedido cita.</p>
-        <p class="vs">Nuria cuesta 149 € al mes.</p>
+        <p class="pierdes">Hoy pierdes <b class="num" id="perdido">968 €</b> al mes en citas que se van a otra clínica.</p>
+        <p class="etq" id="etq">Con Nuria ganas</p>
+        <p class="big num"><span id="signo">+</span><span id="loss">819</span><span id="unidad"> €</span></p>
+        <p class="etq2" id="etq2">más cada mes, ya descontado lo que cuesta Nuria.</p>
+        <div class="cuenta num" id="cuenta">
+          <span>Citas que recuperas</span><b id="c-rec">+968 €</b>
+          <span>Nuria</span><b>−149 €</b>
+          <span class="tot">Te quedan</span><b class="tot" id="c-net">+819 €</b>
+        </div>
+        <p class="supuesto">Calculado suponiendo que la mitad de esas llamadas habría pedido cita.</p>
       </div>
     </div>
   </section>
@@ -645,15 +662,29 @@ footer a{color:#CDE6E3}
     cancelAnimationFrame(anim);var from=shown,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;lossEl.textContent=fmt(shown);if(k<1)anim=requestAnimationFrame(step)})(t0);
   }
+  var CUOTA=149;
   function upd(){
-    var c=+calls.value,p=+price.value,l=Math.round(c*4.3*0.5*p);
+    var c=+calls.value,p=+price.value,l=Math.round(c*4.3*0.5*p),net=l-CUOTA;
     $('calls-v').textContent=c;$('price-v').textContent=p+' €';
-    if(visto){tween(l,380);bigEl.style.scale='1.04';clearTimeout(upd.t);upd.t=setTimeout(function(){bigEl.style.scale=''},160)}
-    return l;
+    $('perdido').textContent=fmt(l)+' €';$('c-rec').textContent='+'+fmt(l)+' €';
+    $('c-net').textContent=(net>=0?'+':'−')+fmt(Math.abs(net))+' €';
+    var neg=net<=0;bigEl.parentNode.classList.toggle('neg',neg);
+    if(neg){
+      var min=Math.ceil(CUOTA/(4.3*0.5*p));
+      $('etq').textContent='Nuria se paga sola a partir de';$('signo').textContent='';
+      cancelAnimationFrame(anim);lossEl.textContent=min;shown=min;$('unidad').textContent=min===1?' llamada':' llamadas';
+      $('etq2').textContent='perdidas a la semana con ese precio de sesión.';
+      upd.neg=true;return null;
+    }
+    if(upd.neg){upd.neg=false;shown=0}
+    $('etq').textContent='Con Nuria ganas';$('signo').textContent='+';$('unidad').textContent=' €';
+    $('etq2').textContent='más cada mes, ya descontado lo que cuesta Nuria.';
+    if(visto){tween(net,380);bigEl.style.scale='1.04';clearTimeout(upd.t);upd.t=setTimeout(function(){bigEl.style.scale=''},160)}
+    return net;
   }
   calls.addEventListener('input',upd);price.addEventListener('input',upd);
-  lossEl.textContent=fmt(upd());shown=0;
-  if(obs){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){visto=true;lossEl.textContent='0';tween(upd(),1400);o.disconnect()}},{threshold:.5}).observe(bigEl)}else{visto=true;shown=upd();lossEl.textContent=fmt(shown)}
+  var v0=upd();if(v0!=null)lossEl.textContent=fmt(v0);shown=0;
+  if(obs){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){visto=true;var v=upd();if(v!=null){lossEl.textContent='0';shown=0;tween(v,1400)}o.disconnect()}},{threshold:.5}).observe(bigEl)}else{visto=true;var v1=upd();if(v1!=null){shown=v1;lossEl.textContent=fmt(v1)}}
 
   /* Escena de la agenda */
   var esc=$('escena'),crono=$('crono'),pasos=[].slice.call(esc.querySelectorAll('.step')),evN=esc.querySelector('.ev-nueva'),aviso=esc.querySelector('.aviso'),timers=[],cronoT=null;
