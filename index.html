@@ -8,10 +8,13 @@
 <title>Nuria: la recepcionista con IA para clínicas de fisioterapia en Madrid</title>
 <meta name="description" content="Nuria coge el teléfono de tu clínica cuando estás con un paciente, da la cita en tu agenda y te avisa por WhatsApp. Voz de España. 149 € al mes con IVA, el primer mes gratis y sin permanencia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 6h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 6v-6H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z' fill='%230F4C55'/%3E%3Cpath d='M12 18v4M16 14v12M20 16v8M24 12v16M28 17v6' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/familjen-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/familjen-grotesk-400.woff2) format('woff2')}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/familjen-grotesk-500.woff2) format('woff2')}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/familjen-grotesk-600.woff2) format('woff2')}
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/familjen-grotesk-700.woff2) format('woff2')}
 :root{
   --tinta:#0D2B30;
   --verde:#0F4C55;
@@ -220,11 +223,11 @@ main{overflow-x:clip}
 .escena.fin .live{color:var(--gris)}
 .escena.fin .live i{background:#A9BDBA}
 .msg .t{display:block}
-.msg .dots{display:none;gap:5px;padding:6px 0 4px}
+.msg .dots{display:none;gap:5px;position:absolute;left:16px;bottom:14px}
 .msg .dots i{width:7px;height:7px;border-radius:50%;background:var(--gris);animation:espera 1s ease-in-out infinite}
 .msg .dots i:nth-child(2){animation-delay:.18s}.msg .dots i:nth-child(3){animation-delay:.36s}
 .msg.escribe .dots{display:inline-flex}
-.msg.escribe .t{position:absolute;visibility:hidden}
+.msg.escribe .t{visibility:hidden}
 .msg{position:relative}
 .js .escena .step{opacity:0;translate:0 10px;scale:.98}
 .js .escena .step.on{opacity:1;translate:0 0;scale:1;transition:opacity .3s ease,translate .45s var(--ease-out),scale .45s var(--ease-out)}

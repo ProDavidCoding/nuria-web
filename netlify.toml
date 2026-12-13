@@ -44,3 +44,9 @@
   from = "/aviso-legal"
   to = "/aviso-legal.html"
   status = 200
+
+# Las fuentes no cambian: se guardan un año en el navegador
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
