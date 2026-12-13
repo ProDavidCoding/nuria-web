@@ -755,14 +755,28 @@ footer a{color:#CDE6E3}
     if(usadas()>=MAX){pararTono();setState('limit','Llamadas de prueba usadas');return}
     descolgar();setState('connecting','Conectando…');
     var intentos=0;
-    (function probar(){
+    function sinMicro(e){
+      $('error-txt').textContent=(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))?'Nuria necesita el micrófono. Permítelo en el candado de la barra de direcciones y vuelve a intentarlo.':'No encontramos un micrófono. Prueba desde el móvil o con auriculares.';
+      setState('error','Sin micrófono');
+    }
+    if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});probar()},sinMicro);
+    }else{probar()}
+    function probar(){
       var b=q('[class*="startCallButton"]');
       if(b&&!b.disabled){vigilar();b.click();
+        /* Si el widget vuelve a su botón de inicio sin conectar, avisamos */
+        setTimeout(function vuelta(){
+          if(state!=='connecting')return;
+          var sb=q('[class*="startCallButton"]');
+          if(sb&&!sb.disabled&&!q('[class*="connectingControls"]')&&!enLlamada()){$('error-txt').textContent='No se ha podido iniciar la llamada. Inténtalo otra vez.';setState('error','Sin conexión')}
+          else setTimeout(vuelta,1500);
+        },3000);
         setTimeout(function(){if(state==='connecting'&&!enLlamada()){colgar();$('error-txt').textContent='Está tardando más de la cuenta. Inténtalo otra vez.';setState('error','Sin conexión')}},25000);
         return}
       if(++intentos<16){setTimeout(probar,250);return}
       modoWidget();
-    })();
+    }
   }
   function colgar(){var b=q('[class*="hangupButton"]');if(b)b.click();else{var c=q('[class*="connectingControls"] button');if(c)c.click()}}
 
