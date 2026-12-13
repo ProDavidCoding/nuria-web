@@ -50,3 +50,9 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Dirección corta para el código QR de las tarjetas
+[[redirects]]
+  from = "/demo"
+  to = "/?utm_source=tarjeta#movil"
+  status = 302
