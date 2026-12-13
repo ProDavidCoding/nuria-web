@@ -7,6 +7,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Nuria: recepcionista con IA para clínicas de fisioterapia en Madrid</title>
 <meta name="description" content="Nuria contesta las llamadas de tu clínica cuando tú no puedes, da la cita en tu agenda y te avisa por WhatsApp. 149 € al mes con IVA, primer mes gratis, sin permanencia.">
+<link rel="canonical" href="https://holanuria.es/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://holanuria.es/">
+<meta property="og:title" content="Nuria: recepcionista con IA para clínicas de fisioterapia">
+<meta property="og:description" content="Contesta las llamadas de tu clínica cuando tú no puedes, da la cita en tu agenda y te avisa por WhatsApp. Pruébala un mes gratis.">
+<meta property="og:locale" content="es_ES">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M8 6h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H18l-8 6v-6H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z' fill='%230F4C55'/%3E%3Cpath d='M12 18v4M16 14v12M20 16v8M24 12v16M28 17v6' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/familjen-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -300,7 +306,10 @@ input[type=range]{width:100%;accent-color:var(--rosa);height:32px}
 .precio li svg{flex:none;margin-top:5px}
 .garantia{border-radius:16px;padding:14px 16px;background:#FBE8EF;color:#8E1F48;font-weight:600;font-size:17px;margin-bottom:24px}
 .alta{margin-top:10px;font-size:17px;color:var(--gris)}
-.alta b{color:var(--rosa);font-weight:600}
+.plazas{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;border-radius:12px;background:#FCE8EF;color:#8E2149;font-size:16px}
+.plazas b{font-weight:700}
+.plazas .punto{flex:none;width:9px;height:9px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 0 rgba(201,53,106,.5);animation:latido 2s ease-out infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(201,53,106,.45)}70%,100%{box-shadow:0 0 0 9px rgba(201,53,106,0)}}
 .otros{margin-top:16px;font-size:15px;color:var(--gris)}
 details{border-bottom:1px solid var(--linea)}
 details:first-of-type{border-top:1px solid var(--linea)}
@@ -568,7 +577,8 @@ footer a{color:#CDE6E3}
         <div class="precio">
           <h2 style="font-size:28px">Llamadas y WhatsApp</h2>
           <p class="cifra num">149 €<small> al mes, IVA incluido</small></p>
-          <p class="alta">Instalación: 199 €, IVA incluido. <b>Gratis para las 5 primeras clínicas.</b></p>
+          <p class="alta">Instalación: 199 €, IVA incluido.</p>
+          <p class="plazas"><span class="punto" aria-hidden="true"></span><span>Clínicas fundadoras: instalación gratis. <b>Quedan <span id="plazas">5</span> plazas.</b></span></p>
           <ul>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>300 minutos de llamadas al mes</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Recordatorios de cita por WhatsApp</li>
@@ -597,7 +607,7 @@ footer a{color:#CDE6E3}
     <div class="wrap cierre-grid">
       <div>
         <h2>Pruébala un mes gratis en tu clínica.</h2>
-        <p class="intro">Déjanos tu teléfono: te llamamos y la montamos. Sin compromiso ni tarjeta.</p>
+        <p class="intro">Déjanos tu teléfono: te llamamos y la montamos. Sin compromiso ni tarjeta. Quedan 5 plazas con instalación gratis.</p>
       </div>
       <form name="piloto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="web">
         <input type="hidden" name="form-name" value="piloto">
