@@ -569,7 +569,7 @@ footer a{color:#CDE6E3}
         <label class="campo">Tu nombre<input name="nombre" required autocomplete="name"></label>
         <label class="campo">Nombre de la clínica<input name="clinica" required autocomplete="organization"></label>
         <label class="campo">Teléfono<input name="telefono" type="tel" required autocomplete="tel" inputmode="tel"></label>
-        <label class="consent"><input type="checkbox" name="acepto" required><span>Acepto que me llaméis para hablar de Nuria. Solo usaremos estos datos para eso. Más información en la <a href="/privacidad.html">política de privacidad</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="acepto" required oninvalid="this.setCustomValidity('Para enviarlo tienes que aceptar que te llamemos.')" onchange="this.setCustomValidity('')"><span>Acepto que me llaméis para hablar de Nuria. Solo usaremos estos datos para eso. Más información en la <a href="/privacidad.html">política de privacidad</a>.</span></label>
         <button class="btn btn-rosa" type="submit">Quiero probarla</button>
       </form>
     </div>
