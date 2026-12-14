@@ -296,6 +296,15 @@ input[type=range]{width:100%;accent-color:var(--rosa);height:32px}
 .paso::before{counter-increment:paso;content:counter(paso);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center}
 .paso h3{font-size:24px;margin:14px 0 8px}
 
+/* Detalles */
+.detalles{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:48px}
+.det{padding:24px 0 26px;border-top:1px solid var(--linea)}
+.det h3{font-size:22px;margin:0 0 8px}
+.det p{margin:0;color:var(--gris);max-width:46ch}
+.det-idioma h3::after{content:"Bilingüe";margin-left:10px;padding:3px 8px;border-radius:6px;background:var(--verde);color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em;vertical-align:4px}
+.pasos-4{grid-template-columns:repeat(4,1fr);gap:32px}
+@media (max-width:1100px){.pasos-4{grid-template-columns:repeat(2,1fr);row-gap:48px}}
+
 /* Precio + FAQ */
 .precio-faq{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .precio{border-radius:28px;padding:40px;background:#fff;box-shadow:0 1px 2px rgba(13,43,48,.06),0 18px 40px -20px rgba(13,43,48,.25)}
@@ -352,7 +361,8 @@ footer a{color:#CDE6E3}
   .hero .lead{max-width:none}
   .phone{width:300px;height:600px}
   .escena,.calc,.reparto,.precio-faq,.cierre-grid{grid-template-columns:1fr}
-  .pasos{grid-template-columns:1fr;gap:44px}
+  .pasos,.pasos-4,.detalles{grid-template-columns:1fr;gap:44px}
+  .detalles{gap:0}
   .sec{padding:80px 0}
   .result{padding:32px}
   .precio .cifra{font-size:72px}
@@ -382,6 +392,7 @@ footer a{color:#CDE6E3}
     </a>
     <nav class="nav-links" aria-label="Principal">
       <a class="txt" href="#como">Cómo funciona</a>
+      <a class="txt" href="#detalles">Detalles</a>
       <a class="txt" href="#precio">Precio</a>
       <a class="btn btn-rosa" href="#prueba">Prueba gratis</a>
     </nav>
@@ -392,7 +403,7 @@ footer a{color:#CDE6E3}
   <section class="wrap hero">
     <div>
       <h1><span class="ln"><span>Nuria contesta</span></span><span class="ln"><span>cuando tú no puedes.</span></span></h1>
-      <p class="lead">Recepcionista con IA para clínicas de fisioterapia: atiende tus llamadas, da la cita en tu agenda y te avisa por WhatsApp.</p>
+      <p class="lead">Recepcionista con IA para clínicas de fisioterapia: atiende tus llamadas en español o en inglés, da la cita en tu agenda y te avisa por WhatsApp.</p>
       <div class="ctas">
         <a class="btn btn-rosa js-llamar" href="#movil" id="cta-llamar">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
@@ -505,41 +516,30 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap calc">
-      <div>
-        <h2>¿Cuánto dinero pierdes por no coger el teléfono?</h2>
-        <div class="ctrl">
-          <label for="calls"><span>Llamadas perdidas a la semana</span><span id="calls-v" class="num">10</span></label>
-          <input id="calls" type="range" min="1" max="40" step="1" value="10">
-        </div>
-        <div class="ctrl" style="margin-top:22px">
-          <label for="price"><span>Precio de una sesión</span><span id="price-v" class="num">45 €</span></label>
-          <input id="price" type="range" min="20" max="120" step="5" value="45">
-        </div>
-      </div>
-      <div class="result" aria-live="polite">
-        <p class="pierdes">Hoy pierdes <b class="num" id="perdido">968 €</b> al mes en citas que se van a otra clínica.</p>
-        <p class="etq" id="etq">Con Nuria ganas</p>
-        <p class="big num"><span id="signo">+</span><span id="loss">819</span><span id="unidad"> €</span></p>
-        <p class="etq2" id="etq2">al mes, ya descontado el precio de Nuria.</p>
-        <div class="cuenta num" id="cuenta">
-          <span>Citas que recuperas</span><b id="c-rec">+968 €</b>
-          <span>Precio de Nuria</span><b>−149 €</b>
-          <span class="tot" id="c-lab">Ganas</span><b class="tot" id="c-net">+819 €</b>
-        </div>
-        <p class="supuesto">Suponiendo que la mitad de esas llamadas habría pedido cita.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-sala" id="como">
+  <section class="sec" id="como">
     <div class="wrap">
-      <h2>Lista en una hora, sin cambiar nada.</h2>
+      <h2>Sin cambiar de número ni de agenda.</h2>
       <div class="pasos">
         <div class="paso"><h3>Mantienes tu número</h3><p class="muted">Si no contestas en 15 segundos o estás comunicando, la llamada pasa a Nuria.</p></div>
         <div class="paso"><h3>Nuria da la cita</h3><p class="muted">Busca un hueco libre y apunta la cita en tu agenda, con el fisio que corresponda.</p></div>
         <div class="paso"><h3>Te avisa por WhatsApp</h3><p class="muted">Recibes un resumen de cada llamada, y el paciente, un recordatorio de su cita.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-sala" id="detalles">
+    <div class="wrap">
+      <h2>Los detalles que importan.</h2>
+      <p class="intro">Lo que hace Nuria en cada llamada, y lo que nunca hace.</p>
+      <div class="detalles">
+        <div class="det"><h3>Contesta solo cuando tú no puedes</h3><p>Si no coges en 15 segundos, si estás comunicando o fuera de horario. Tú eliges en qué casos.</p></div>
+        <div class="det det-idioma"><h3>Habla español e inglés</h3><p>Si el paciente le habla en inglés, Nuria sigue la llamada en inglés. Sin configurar nada.</p></div>
+        <div class="det"><h3>Conoce tu clínica</h3><p>Sabe tus horarios, servicios, precios, fisios y normas de cancelación. Si algo cambia, nos escribes y lo actualizamos.</p></div>
+        <div class="det"><h3>Da citas reales</h3><p>Mira tu agenda en el momento, ofrece como mucho dos huecos y apunta la cita con nombre, teléfono y motivo.</p></div>
+        <div class="det"><h3>Anota cambios y anulaciones</h3><p>Toma nota y te avisa por WhatsApp para que lo confirmes tú.</p></div>
+        <div class="det"><h3>No se inventa nada</h3><p>Si no sabe algo, toma el recado y te llega por WhatsApp para que devuelvas la llamada.</p></div>
+        <div class="det"><h3>Te resume cada llamada</h3><p>Por WhatsApp: quién ha llamado, qué quería y qué ha hecho Nuria.</p></div>
+        <div class="det"><h3>No da consejos médicos</h3><p>Tampoco pide historiales ni datos de pago. Ante una urgencia, remite al 112.</p></div>
       </div>
     </div>
   </section>
@@ -554,7 +554,7 @@ footer a{color:#CDE6E3}
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD3DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Da citas y anota cambios y anulaciones</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD3DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Informa de horarios, precios y dirección</li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD3DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Toma recados y te los manda por WhatsApp</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD3DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ante una urgencia, remite al 112</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD3DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Atiende en español y en inglés</li>
           </ul>
         </div>
         <div>
@@ -567,7 +567,46 @@ footer a{color:#CDE6E3}
           </ul>
         </div>
       </div>
-      <p class="nota">Nuria siempre se presenta como asistente virtual, no da consejos médicos y solo pide nombre, teléfono y motivo de la consulta.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-sala">
+    <div class="wrap calc">
+      <div>
+        <h2>¿Cuánto dinero pierdes por no coger el teléfono?</h2>
+        <div class="ctrl">
+          <label for="calls"><span>Llamadas perdidas a la semana</span><span id="calls-v" class="num">10</span></label>
+          <input id="calls" type="range" min="1" max="40" step="1" value="10">
+        </div>
+        <div class="ctrl" style="margin-top:22px">
+          <label for="price"><span>Precio de una sesión</span><span id="price-v" class="num">45 €</span></label>
+          <input id="price" type="range" min="20" max="120" step="5" value="45">
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="etq">Cada mes pierdes</p>
+        <p class="big num"><span id="loss">990</span><span> €</span></p>
+        <p class="etq2">en citas que acaban en otra clínica.</p>
+        <div class="cuenta num">
+          <span>Llamadas perdidas al mes</span><b id="c-llam">43</b>
+          <span>Pedirían cita (la mitad)</span><b id="c-citas">22</b>
+          <span>Precio de la sesión</span><b id="c-precio">45 €</b>
+        </div>
+        <p class="supuesto">Calculado con 4,3 semanas al mes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="instalacion">
+    <div class="wrap">
+      <h2>Así la ponemos en marcha.</h2>
+      <p class="intro">Nosotros hacemos el trabajo. Tú solo nos cuentas cómo funciona tu clínica.</p>
+      <div class="pasos pasos-4">
+        <div class="paso"><h3>Nos cuentas tu clínica</h3><p class="muted">Una llamada de 20 minutos: horarios, servicios, precios y cómo das las citas.</p></div>
+        <div class="paso"><h3>La configuramos</h3><p class="muted">Preparamos a Nuria con tus datos y la conectamos a tu agenda y a tu WhatsApp.</p></div>
+        <div class="paso"><h3>La pruebas tú</h3><p class="muted">Llamas a Nuria antes que nadie y ajustamos lo que quieras.</p></div>
+        <div class="paso"><h3>Activamos el desvío</h3><p class="muted">Desde tu móvil o centralita, en un minuto. Tu número no cambia.</p></div>
+      </div>
     </div>
   </section>
 
@@ -595,7 +634,6 @@ footer a{color:#CDE6E3}
         <details><summary>¿Se nota que es una IA?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Habla con naturalidad, pero siempre dice que es una asistente virtual. Así lo exige la ley.</p></details>
         <details><summary>¿Tengo que cambiar de número?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Activamos un desvío: si no contestas o estás comunicando, la llamada pasa a Nuria.</p></details>
         <details><summary>¿Con qué agenda funciona?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Con Google Calendar. Si usas otra o apuntas en papel, te damos una solución al llamarte.</p></details>
-        <details><summary>¿Y si llama alguien con una urgencia?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Nuria le dice que llame al 112 o vaya a urgencias. Nunca da indicaciones médicas.</p></details>
         <details><summary>¿Y los datos de mis pacientes?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Firmamos un contrato de protección de datos y Nuria solo pide nombre, teléfono y motivo de la consulta.</p></details>
         <details><summary>¿Puedo darme de baja cuando quiera?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C55" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí, sin permanencia ni penalización.</p></details>
       </div>
@@ -654,7 +692,7 @@ footer a{color:#CDE6E3}
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
   /* Aparición discreta al hacer scroll */
-  var grupos=['.sec h2','.sec .intro','.paso','.reparto>div','.nota','.precio','.otros','details','.calc .ctrl','.result','.cierre form','.escena>*'];
+  var grupos=['.sec h2','.sec .intro','.paso','.reparto>div','.nota','.det','.precio','.otros','details','.calc .ctrl','.result','.cierre form','.escena>*'];
   var obs=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'}):null;
   grupos.forEach(function(sel){
     var els=document.querySelectorAll(sel);
@@ -675,25 +713,12 @@ footer a{color:#CDE6E3}
     cancelAnimationFrame(anim);var from=shown,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;lossEl.textContent=fmt(shown);if(k<1)anim=requestAnimationFrame(step)})(t0);
   }
-  var CUOTA=149;
   function upd(){
-    var c=+calls.value,p=+price.value,l=Math.round(c*4.3*0.5*p),net=l-CUOTA;
+    var c=+calls.value,p=+price.value,llam=Math.round(c*4.3),citas=Math.round(c*4.3*0.5),l=citas*p;
     $('calls-v').textContent=c;$('price-v').textContent=p+' €';
-    $('perdido').textContent=fmt(l)+' €';$('c-rec').textContent='+'+fmt(l)+' €';
-    $('c-net').textContent=(net>=0?'+':'−')+fmt(Math.abs(net))+' €';
-    var neg=net<=0;$('c-lab').textContent=neg?'Diferencia':'Ganas';bigEl.parentNode.classList.toggle('neg',neg);
-    if(neg){
-      var min=Math.ceil(CUOTA/(4.3*0.5*p));
-      $('etq').textContent='Nuria se paga sola a partir de';$('signo').textContent='';
-      cancelAnimationFrame(anim);lossEl.textContent=min;shown=min;$('unidad').textContent=min===1?' llamada':' llamadas';
-      $('etq2').textContent='perdidas a la semana con ese precio de sesión.';
-      upd.neg=true;return null;
-    }
-    if(upd.neg){upd.neg=false;shown=0}
-    $('etq').textContent='Con Nuria ganas';$('signo').textContent='+';$('unidad').textContent=' €';
-    $('etq2').textContent='al mes, ya descontado el precio de Nuria.';
-    if(visto){tween(net,380);bigEl.style.scale='1.04';clearTimeout(upd.t);upd.t=setTimeout(function(){bigEl.style.scale=''},160)}
-    return net;
+    $('c-llam').textContent=llam;$('c-citas').textContent=citas;$('c-precio').textContent=p+' €';
+    if(visto){tween(l,380);bigEl.style.scale='1.04';clearTimeout(upd.t);upd.t=setTimeout(function(){bigEl.style.scale=''},160)}
+    return l;
   }
   calls.addEventListener('input',upd);price.addEventListener('input',upd);
   var v0=upd();if(v0!=null)lossEl.textContent=fmt(v0);shown=0;
