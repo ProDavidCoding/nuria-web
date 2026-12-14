@@ -479,7 +479,7 @@ footer a{color:#CDE6E3}
         </div>
       </div>
       </div>
-      <p class="scene-note"><b id="quedan">Tienes 2 llamadas gratis</b> de hasta 4 minutos. Usan el micrófono y se graban (<a href="/privacidad.html">privacidad</a>).</p>
+      <p class="scene-note"><b id="quedan">Tienes 2 llamadas gratis</b> de hasta 4 minutos. Usan el micrófono y se graban (<a href="/privacidad">privacidad</a>).</p>
     </div>
   </section>
 
@@ -649,13 +649,16 @@ footer a{color:#CDE6E3}
         <h2>Pruébala un mes gratis en tu clínica.</h2>
         <p class="intro">Déjanos tu teléfono: te llamamos y la montamos. Sin compromiso ni tarjeta. Quedan 5 plazas con instalación gratis.</p>
       </div>
-      <form name="piloto" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="web">
-        <input type="hidden" name="form-name" value="piloto">
-        <p class="oculto"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></p>
+      <form name="piloto" method="POST" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+        <input type="hidden" name="subject" value="Nuria: nueva clínica quiere probarla">
+        <input type="hidden" name="from_name" value="Web de Nuria">
+        <input type="hidden" name="redirect" value="https://holanuria.es/gracias">
+        <p class="oculto"><label>No rellenar <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
         <label class="campo">Tu nombre<input type="text" name="nombre" required autocomplete="name" maxlength="80" spellcheck="false"></label>
         <label class="campo">Nombre de la clínica<input type="text" name="clinica" required autocomplete="organization" maxlength="120"></label>
         <label class="campo">Teléfono<input name="telefono" type="tel" required autocomplete="tel" inputmode="tel" maxlength="20" pattern="[+0-9 \(\)\-]{9,20}" title="Un teléfono de 9 cifras, por ejemplo 600 123 456"></label>
-        <label class="consent"><input type="checkbox" name="acepto" required id="acepto"><span>Acepto que me llaméis sobre Nuria. Solo usaremos estos datos para eso (<a href="/privacidad.html">política de privacidad</a>).</span></label>
+        <label class="consent"><input type="checkbox" name="acepto" required id="acepto"><span>Acepto que me llaméis sobre Nuria. Solo usaremos estos datos para eso (<a href="/privacidad">política de privacidad</a>).</span></label>
         <button class="btn btn-rosa" type="submit">Quiero probarla</button>
       </form>
     </div>
@@ -665,7 +668,7 @@ footer a{color:#CDE6E3}
 <footer>
   <div class="wrap">
     <span>Nuria, recepcionista con IA para clínicas de Madrid</span>
-    <span><a href="/aviso-legal.html">Aviso legal</a>&nbsp;&nbsp;&nbsp;<a href="/privacidad.html">Privacidad</a></span>
+    <span><a href="/aviso-legal">Aviso legal</a>&nbsp;&nbsp;&nbsp;<a href="/privacidad">Privacidad</a></span>
   </div>
 </footer>
 

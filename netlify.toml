@@ -1,5 +1,7 @@
 [build]
   publish = "."
+  # La web ya se publica en Cloudflare Pages: Netlify no vuelve a construirla (no gasta créditos)
+  ignore = "exit 0"
 
 # Cabeceras de seguridad para todas las páginas
 [[headers]]
