@@ -384,7 +384,7 @@ footer a{color:#CDE6E3}
   .js .hero .cinta-a{rotate:-14deg}.js .hero .cinta-b{rotate:9deg}
   .js .paso.r{background-size:100% 2px}.js .paso.r::before{scale:1}
 }
-.wa-alt{margin-top:18px;color:#CDE6E3}.wa-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}</style>
+.wa-alt{margin-top:18px;color:#CDE6E3}.wa-alt a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}.perdida{background:#FCEBEC}.perdida h2{color:#9E1622}.perdida .intro{color:#5A2A2E;margin-top:14px;max-width:46ch}.perdida input[type=range]{accent-color:#D0202E}.perdida .ctrl label span:last-child{color:#B3121F}.perdida .result{background:#C81E2B;box-shadow:0 24px 50px -24px rgba(160,20,30,.6)}.perdida .result::after{background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 65%)}.perdida .result p,.perdida .result .etq2,.perdida .cuenta{color:#FBD9DB}.perdida .cuenta{border-top-color:rgba(255,255,255,.25)}.perdida .anual{margin-top:14px;font-size:20px;color:#fff}.perdida .anual b{font-weight:700;color:#fff}.perdida .result .big,.perdida .result .etq,.perdida .result .anual{color:#fff}</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -491,6 +491,35 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
+  <section class="sec perdida" id="perdida">
+    <div class="wrap calc">
+      <div>
+        <h2>¿Cuánto dinero pierdes por no coger el teléfono?</h2>
+        <p class="intro">Cada llamada que no coges es un paciente que pide cita en otra clínica. Mueve las barras con los datos de la tuya.</p>
+        <div class="ctrl">
+          <label for="calls"><span>Llamadas perdidas a la semana</span><span id="calls-v" class="num">10</span></label>
+          <input id="calls" type="range" min="1" max="40" step="1" value="10">
+        </div>
+        <div class="ctrl" style="margin-top:22px">
+          <label for="price"><span>Precio de una sesión</span><span id="price-v" class="num">45 €</span></label>
+          <input id="price" type="range" min="20" max="120" step="5" value="45">
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="etq">Cada mes pierdes</p>
+        <p class="big num"><span>−</span><span id="loss">990</span><span> €</span></p>
+        <p class="etq2">en citas que acaban en otra clínica.</p>
+        <p class="anual num">Al año: <b>−<span id="loss-y">11.880</span> €</b></p>
+        <div class="cuenta num">
+          <span>Llamadas perdidas al mes</span><b id="c-llam">43</b>
+          <span>Pedirían cita (la mitad)</span><b id="c-citas">22</b>
+          <span>Precio de la sesión</span><b id="c-precio">45 €</b>
+        </div>
+        <p class="supuesto">Calculado con 4,3 semanas al mes.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec sec-sala" id="escucha">
     <div class="wrap">
       <h2>Martes, 17:42. Laura está con un paciente y suena el teléfono.</h2>
@@ -526,34 +555,7 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap calc">
-      <div>
-        <h2>¿Cuánto dinero pierdes por no coger el teléfono?</h2>
-        <div class="ctrl">
-          <label for="calls"><span>Llamadas perdidas a la semana</span><span id="calls-v" class="num">10</span></label>
-          <input id="calls" type="range" min="1" max="40" step="1" value="10">
-        </div>
-        <div class="ctrl" style="margin-top:22px">
-          <label for="price"><span>Precio de una sesión</span><span id="price-v" class="num">45 €</span></label>
-          <input id="price" type="range" min="20" max="120" step="5" value="45">
-        </div>
-      </div>
-      <div class="result" aria-live="polite">
-        <p class="etq">Cada mes pierdes</p>
-        <p class="big num"><span id="loss">990</span><span> €</span></p>
-        <p class="etq2">en citas que acaban en otra clínica.</p>
-        <div class="cuenta num">
-          <span>Llamadas perdidas al mes</span><b id="c-llam">43</b>
-          <span>Pedirían cita (la mitad)</span><b id="c-citas">22</b>
-          <span>Precio de la sesión</span><b id="c-precio">45 €</b>
-        </div>
-        <p class="supuesto">Calculado con 4,3 semanas al mes.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-sala" id="como">
+  <section class="sec" id="como">
     <div class="wrap">
       <h2>Sin cambiar de número ni de agenda.</h2>
       <div class="pasos">
@@ -564,7 +566,7 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
-  <section class="sec" id="detalles">
+  <section class="sec sec-sala" id="detalles">
     <div class="wrap">
       <h2>Los detalles que importan.</h2>
       <p class="intro">Lo que hace Nuria en cada llamada, y lo que nunca hace.</p>
@@ -581,7 +583,7 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
-  <section class="sec sec-sala">
+  <section class="sec">
     <div class="wrap">
       <h2>Nuria atiende el teléfono. Tu equipo, a los pacientes.</h2>
       <div class="reparto">
@@ -607,7 +609,7 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
-  <section class="sec" id="instalacion">
+  <section class="sec sec-sala" id="instalacion">
     <div class="wrap">
       <h2>Así la ponemos en marcha.</h2>
       <p class="intro">Nosotros hacemos el trabajo. Tú solo nos cuentas cómo funciona tu clínica.</p>
@@ -620,7 +622,7 @@ footer a{color:#CDE6E3}
     </div>
   </section>
 
-  <section class="sec sec-sala" id="precio">
+  <section class="sec" id="precio">
     <div class="wrap precio-faq">
       <div>
         <div class="precio">
@@ -733,6 +735,7 @@ footer a{color:#CDE6E3}
     var c=+calls.value,p=+price.value,llam=Math.round(c*4.3),citas=Math.round(c*4.3*0.5),l=citas*p;
     $('calls-v').textContent=c;$('price-v').textContent=p+' €';
     $('c-llam').textContent=llam;$('c-citas').textContent=citas;$('c-precio').textContent=p+' €';
+    $('loss-y').textContent=fmt(l*12);
     if(visto){tween(l,380);bigEl.style.scale='1.04';clearTimeout(upd.t);upd.t=setTimeout(function(){bigEl.style.scale=''},160)}
     return l;
   }
