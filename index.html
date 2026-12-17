@@ -747,17 +747,17 @@ footer a{color:#CDE6E3}
     timers.forEach(clearTimeout);timers=[];clearInterval(cronoT);
     esc.classList.remove('fin');esc.classList.add('corriendo');
     pasos.forEach(function(m){m.classList.remove('on','escribe')});evN.classList.remove('on');aviso.classList.remove('on');
-    var t=150,seconds=0;crono.textContent='0:00';
-    cronoT=setInterval(function(){seconds=Math.min(41,seconds+1);crono.textContent=seg(seconds)},90);
+    var t=100,seconds=0;crono.textContent='0:00';
+    cronoT=setInterval(function(){seconds=Math.min(41,seconds+1);crono.textContent=seg(seconds)},65);
     pasos.forEach(function(m){
       var nuria=m.classList.contains('n');
-      if(nuria){(function(m,t){timers.push(setTimeout(function(){m.classList.add('escribe','on')},t))})(m,t);t+=380;(function(m,t){timers.push(setTimeout(function(){m.classList.remove('escribe')},t))})(m,t)}
+      if(nuria){(function(m,t){timers.push(setTimeout(function(){m.classList.add('escribe','on')},t))})(m,t);t+=250;(function(m,t){timers.push(setTimeout(function(){m.classList.remove('escribe')},t))})(m,t)}
       else{(function(m,t){timers.push(setTimeout(function(){m.classList.add('on')},t))})(m,t)}
-      t+=nuria?380:480;
+      t+=nuria?250:320;
     });
     timers.push(setTimeout(function(){evN.classList.add('on')},t));
-    timers.push(setTimeout(function(){aviso.classList.add('on')},t+400));
-    timers.push(setTimeout(function(){clearInterval(cronoT);crono.textContent='0:41';esc.classList.remove('corriendo');esc.classList.add('fin');esc.querySelector('.live').lastChild.textContent='Llamada terminada'},t+700));
+    timers.push(setTimeout(function(){aviso.classList.add('on')},t+250));
+    timers.push(setTimeout(function(){clearInterval(cronoT);crono.textContent='0:41';esc.classList.remove('corriendo');esc.classList.add('fin');esc.querySelector('.live').lastChild.textContent='Llamada terminada'},t+510));
   }
   $('otra').addEventListener('click',function(){esc.querySelector('.live').lastChild.textContent='Llamada en curso';escena()});
   if(obs){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){escena();o.disconnect()}},{threshold:.35}).observe(esc)}else{escena()}
